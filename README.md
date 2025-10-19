@@ -9,10 +9,9 @@ A modern, multi-user web application that replicates the "Friend Activity" sideb
 ## ✨ Features
 
 -   **View Friend Activity**: See what your friends are listening to in near real-time.
--   **Modern UI**: Clean, responsive interface built with Material Design for Bootstrap.
+-   **Modern UI**: Clean, responsive glassmorphism-inspired design
 -   **Light & Dark Modes**: A theme toggle that respects user's OS preference and saves their choice.
 -   **Secure & Private**: Your `sp_dc` cookie is stored *only* in your browser's local storage and is never saved on the server.
--   **Multi-User Ready**: The stateless backend architecture ensures that multiple users can use the service simultaneously without any data overlap.
 -   **Easy Deployment**: One-click deployment to Render using the included `render.yaml` blueprint.
 
 ## 🚀 Live Demo
@@ -24,7 +23,6 @@ You can deploy your own version to see it live!
 
 -   **Backend**: Python, Flask, Gunicorn
 -   **Frontend**: HTML, CSS, JavaScript (Vanilla)
--   **UI Library**: MDB (Material Design for Bootstrap)
 -   **Core Dependencies**: Requests, pyotp
 -   **Deployment**: Render
 
