@@ -11,264 +11,350 @@
     <!-- MDB -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/7.3.2/mdb.min.css" />
     <style>
-        /* ===========================  
-           Liquid Glass CSS – refined drop-in (less tacky, more elegant)  
-           =========================== */  
-        
-        /* Tokens */  
-        :root{  
-          --spotify-green:#1DB954;  
-          --spotify-black:#121212;  
-          --spotify-dark:#181818;  
-          --spotify-grey:#535353;  
-          --spotify-light:#b3b3b3;  
-        
-          /* Liquid Glass knobs (tuned for subtlety) */  
-          --lg-blur:8px;                 /* Balanced for perf & feel */  
-          --lg-sat:140%;                 /* Softer saturation */  
-          --lg-radius:16px;  
-          --lg-shadow:0 8px 24px rgba(0,0,0,.12);  
-          --lg-inner:inset 0 1px 0 rgba(255,255,255,.06);  
-          --lg-press:scale(.98);  
-          --lg-highlight:rgba(255,255,255,.08);  
-          --lg-glow:rgba(29,185,84,.08);  
-        }  
-        
-        /* Theme-aware material colors */  
-        html[data-mdb-theme='dark']{  
-          --lg-surface:rgba(18,18,18,.45);  
-          --lg-surface-solid:#1a1a1a;  
-          --lg-stroke:rgba(255,255,255,.08);  
-          --lg-border1:rgba(255,255,255,.25);  
-          --lg-border2:rgba(29,185,84,.18);  
-          --lg-highlight:rgba(255,255,255,.10);  
-          --lg-glow:rgba(29,185,84,.12);  
-          --lg-text-muted:#b3b3b3;  
-          /* Green arrows for accordions */
+        /* ===========================
+           IOS26 Liquid Glass CSS – Stellar Level
+           =========================== */
+
+        /* Tokens */
+        :root{
+          /* Spotify Exact Palette */
+          --spotify-green: #1DB954;
+          --spotify-black: #191414;
+          --spotify-dark: #121212;
+          --spotify-white: #FFFFFF;
+          --spotify-light-grey: #B3B3B3;
+          --spotify-grey: #535353;
+
+          /* Liquid Glass knobs (Stellar Level) */
+          --lg-blur: 30px;
+          --lg-sat: 200%;
+          --lg-radius: 28px;
+          --lg-shadow: 0 12px 40px rgba(0,0,0,0.25);
+          --lg-inner: inset 0 1px 0 rgba(255,255,255,0.15);
+          --lg-press: scale(0.97);
+          --lg-highlight: rgba(255,255,255,0.15);
+          --lg-glow: rgba(29,185,84,0.2);
+          --lg-border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        /* Theme-aware material colors */
+        html[data-mdb-theme='dark']{
+          --lg-surface: rgba(25, 20, 20, 0.65);
+          --lg-surface-solid: #191414;
+          --lg-stroke: rgba(255,255,255,0.1);
+          --lg-border1: rgba(255,255,255,0.15);
+          --lg-border2: rgba(29,185,84,0.15);
+          --lg-text-muted: #b3b3b3;
           --mdb-accordion-icon-color: var(--spotify-green);
           --mdb-accordion-icon-active-color: var(--spotify-green);
-        }  
-        html[data-mdb-theme='light']{  
-          --lg-surface:rgba(255,255,255,.55);  
-          --lg-surface-solid:#ffffff;  
-          --lg-stroke:rgba(0,0,0,.05);  
-          --lg-border1:rgba(255,255,255,.75);  
-          --lg-border2:rgba(29,185,84,.22);  
-          --lg-highlight:rgba(255,255,255,.18);  
-          --lg-glow:rgba(29,185,84,.15);  
-          --lg-text-muted:#616161;  
-          /* Green arrows */
+          --bg-base: #000;
+        }
+        html[data-mdb-theme='light']{
+          --lg-surface: rgba(255,255,255,0.65);
+          --lg-surface-solid: #ffffff;
+          --lg-stroke: rgba(0,0,0,0.08);
+          --lg-border1: rgba(255,255,255,0.8);
+          --lg-border2: rgba(29,185,84,0.25);
+          --lg-text-muted: #616161;
           --mdb-accordion-icon-color: var(--spotify-green);
           --mdb-accordion-icon-active-color: var(--spotify-green);
-        }  
-        
+          --bg-base: #f0f0f0;
+        }
+
+        /* Typography */
+        body {
+            font-family: 'Circular', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: var(--spotify-white);
+            -webkit-font-smoothing: antialiased;
+        }
+
         /* Override MDB accordion arrows to green */
         .accordion-button::after {
-          filter: brightness(0) saturate(100%) invert(54%) sepia(84%) saturate(2872%) hue-rotate(79deg) brightness(95%) contrast(101%);
+            background-image: none; /* remove default svg */
+            font-family: "Font Awesome 6 Free";
+            content: "\f078";
+            font-weight: 900;
+            color: var(--spotify-green);
+            transform: rotate(0deg);
+            transition: transform 0.2s;
         }
         .accordion-button:not(.collapsed)::after {
-          filter: brightness(0) saturate(100%) invert(34%) sepia(93%) saturate(2872%) hue-rotate(79deg) brightness(95%) contrast(101%);
+             transform: rotate(180deg);
+             background-image: none;
         }
-        
-        /* Background: subtle caustic vibes */  
-        html,body{  
-          height:100%;  
-          background:  
-            radial-gradient(1200px 700px at 8% -10%, rgba(29,185,84,.08), transparent 40%),  
-            radial-gradient(900px 520px at 110% -20%, rgba(25,20,20,.15), transparent 50%),  
-            conic-gradient(from 220deg at 80% 10%, rgba(255,255,255,.04), transparent 40%, rgba(255,255,255,.03));  
-        }  
-        body::before{  
-          content:"";  
-          position:fixed; inset:-20% -20% auto -20%; height:120%;  
-          pointer-events:none; z-index:-1;  
-          background:  
-            conic-gradient(from 0deg at 50% 50%,  
-              rgba(255,255,255,.03), transparent 18%,  
-              rgba(255,255,255,.02) 35%, transparent 52%,  
-              rgba(29,185,84,.04) 70%, transparent 88%, rgba(255,255,255,.02));  
-          filter:blur(40px);  
-          animation:lg-slow 60s linear infinite;  
-        }  
-        @media (prefers-reduced-motion:reduce){  
-          body::before{animation:none}  
-        }  
-        @keyframes lg-slow{to{transform:rotate(360deg)}}  
-        
-        /* Utility: elegant glass surface */  
-        .lg-surface{  
-          position:relative;  
-          isolation: isolate;  
-          border:1px solid transparent;  
-          background:  
-            linear-gradient(180deg, var(--lg-surface), color-mix(in oklab, var(--lg-surface) 98%, transparent)) padding-box,  
-            linear-gradient(135deg, var(--lg-border1), var(--lg-border2)) border-box;  
-          -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));  
-          backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));  
-          box-shadow: var(--lg-shadow), var(--lg-inner);  
-          border-radius: var(--lg-radius);  
-          transition: all .2s cubic-bezier(0.4, 0, 0.2, 1);  
-          background-clip: padding-box, border-box;  
-        }  
-        .lg-surface::after{  
-          content:"";  
-          position:absolute; inset:0; pointer-events:none; border-radius:inherit; z-index:-1;  
-          background:  
-            radial-gradient(ellipse 60% 30% at 20% 10%, var(--lg-highlight), transparent 60%),  
-            radial-gradient(ellipse 40% 20% at 80% 80%, var(--lg-glow), transparent 70%);  
-          opacity:.8;  
-          transition: opacity .2s ease, transform .4s cubic-bezier(0.4, 0, 0.2, 1);  
-        }  
-        .lg-hover:hover{  
-          transform: translateY(-1px);  
-          box-shadow: 0 12px 32px rgba(0,0,0,.16), var(--lg-inner);  
-        }  
-        .lg-hover:hover::after{  
-          /* Subtle one-shot light bend on hover */  
-          animation: liquid-bend 0.6s ease-out;  
-          opacity: 1;  
-        }  
-        @keyframes liquid-bend{  
-          0%{ transform: scale(1) translateX(0); }  
-          40%{ transform: scale(1.005) translateX(2px) skewX(-1deg); opacity: 1; }  
-          100%{ transform: scale(1) translateX(4px) skewX(0deg); opacity: .9; }  
-        }  
-        .lg-press:active{ transform: var(--lg-press); }  
-        
-        /* NAVBAR */  
-        .navbar{  
-          border-bottom:1px solid var(--lg-stroke);  
-          backdrop-filter: blur(6px) saturate(120%);  
-          -webkit-backdrop-filter: blur(6px) saturate(120%);  
-        }  
-        .navbar.glass{  
-          border-radius:0;  
-          composes: lg-surface lg-hover from none;  
-        }  
-        
-        /* Glass elements */  
-        .card, .accordion-item, .tooltip-inner, .empty-state, .glass{  
-          composes: lg-surface from none;  
-          position: relative;  
-        }  
-        .card:hover{  
-          box-shadow: 0 14px 36px rgba(0,0,0,.18), var(--lg-inner);  
-        }  
-        .card:active{ transform: var(--lg-press); }  
-        .glass:hover::after{ animation: liquid-bend 0.6s ease-out; }  
-        .accordion-button:not(.collapsed){  
-          color:var(--spotify-green);  
-          background: color-mix(in oklab, var(--spotify-green) 8%, transparent);  
-          border-radius: calc(var(--lg-radius) - 1px);  
-          composes: lg-hover from none;  
-        }  
-        .accordion-button{  
-          border-radius: var(--lg-radius);  
-        }  
-        .accordion-body{  
-          background: color-mix(in oklab, var(--lg-surface) 99%, transparent);  
-          border-radius: 0 0 var(--lg-radius) var(--lg-radius);  
-        }  
-        
-        /* Layout & basics */  
-        .navbar-brand{letter-spacing:.2px;font-weight:700}  
-        .brand-dot{ width:8px;height:8px;background:var(--spotify-green);border-radius:50%;margin-left:6px }  
-        .container-narrow{ max-width:880px }  
-        .avatar{ width:52px;height:52px;object-fit:cover;border-radius:50%;  
-          box-shadow:0 0 0 1px var(--lg-stroke), 0 4px 12px rgba(0,0,0,.15);  
-        }  
-        .card-title{ font-weight:700 }  
-        .muted{ color:var(--lg-text-muted) }  
-        .section-heading{ font-weight:800; letter-spacing:.2px }  
-        .track-link{ font-weight:600; color:inherit; text-decoration:none }  
-        .track-link:hover{ text-decoration:underline }  
-        .context-link{ color:var(--spotify-green)!important }  
-        
-        /* Chips & buttons */  
-        .pill{  
-          display:inline-flex; align-items:center; gap:.5rem;  
-          padding:.35rem .7rem; border-radius:999px;  
-          background:linear-gradient(180deg, color-mix(in oklab, var(--spotify-green) 12%, transparent), transparent);  
-          border:1px solid color-mix(in oklab, var(--spotify-green) 30%, var(--lg-stroke));  
-          color:var(--spotify-green); font-size:.85rem; font-weight:600;  
-          composes: lg-surface from none;  
-          --lg-blur: 4px;  
-        }  
-        .btn-success{  
-          background:linear-gradient(180deg, color-mix(in oklab, var(--spotify-green) 85%, white), var(--spotify-green));  
-          border:1px solid color-mix(in oklab, var(--spotify-green) 55%, white);  
-          color:#000; /* Better contrast */  
-          box-shadow:0 6px 20px rgba(29,185,84,.20), var(--lg-inner);  
-          border-radius:999px;  
-          composes: lg-hover lg-press from none;  
-        }  
-        .btn-success:hover{ filter:brightness(1.02) }  
-        .btn-ghost{  
-          background:linear-gradient(180deg, color-mix(in oklab, #ffffff 8%, transparent), transparent);  
-          border:1px solid var(--lg-stroke);  
-          color:inherit; border-radius:999px;  
-          composes: lg-surface lg-hover from none;  
-          --lg-blur: 4px;  
-        }  
-        .btn-ghost:hover{ border-color:var(--spotify-green); color:var(--spotify-green) }  
-        
-        /* Inputs */  
-        .form-outline .form-control{  
-          background: linear-gradient(180deg, color-mix(in oklab, var(--lg-surface) 95%, transparent), transparent);  
-          border:1px solid var(--lg-stroke);  
-          border-radius:12px; color:inherit;  
-          composes: lg-surface from none;  
-          --lg-blur: 4px;  
-        }  
-        .form-outline .form-control:focus{  
-          border-color: color-mix(in oklab, var(--spotify-green) 40%, var(--lg-stroke));  
-          box-shadow:0 0 0 .15rem color-mix(in oklab, var(--spotify-green) 12%, transparent);  
-        }  
-        .form-outline .form-control ~ .form-label{ color:var(--spotify-light) }  
-        
-        /* Tooltip & code */  
-        .tooltip-inner{ padding:.5rem .75rem; color:inherit; }  
-        .code-block{  
-          background: var(--lg-highlight);  
-          padding:.3rem .55rem; border-radius:.35rem;  
-          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;  
-          font-size:.9rem;  
-        }  
-        html[data-mdb-theme='light'] .code-block{ background: rgba(0,0,0,.04); }  
-        
-        /* Empty state */  
-        .empty-state{  
-          border:1px dashed var(--lg-stroke);  
-          border-radius:.75rem; padding:2rem; text-align:center;  
-          composes: lg-surface from none;  
-          --lg-blur: 4px;  
-        }  
-        
-        /* Fallbacks */  
-        @supports not (backdrop-filter: blur(1px)){  
-          .lg-surface, .glass, .pill, .btn-ghost, .form-outline .form-control{  
-            backdrop-filter:none; -webkit-backdrop-filter:none;  
-            background: var(--lg-surface-solid);  
-            border:1px solid var(--lg-stroke);  
-            box-shadow: var(--lg-shadow);  
-          }  
-        }  
+
+        /* Background: Liquid Animated Lava */
+        html, body {
+          height: 100%;
+          margin: 0;
+          background: var(--bg-base);
+          overflow-x: hidden;
+          transition: background 0.5s ease;
+        }
+
+        /* Liquid Lava Lamp Background */
+        body::before {
+            content: "";
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            right: -50%;
+            bottom: -50%;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(29, 185, 84, 0.5), transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(100, 255, 100, 0.3), transparent 40%),
+                radial-gradient(circle at 20% 80%, rgba(29, 185, 84, 0.4), transparent 60%),
+                radial-gradient(circle at 80% 80%, rgba(25, 20, 20, 0.8), transparent 50%);
+            filter: blur(90px);
+            z-index: -1;
+            animation: liquid-move 25s ease-in-out infinite alternate;
+            opacity: 0.8;
+        }
+
+        html[data-mdb-theme='light'] body::before {
+             background:
+                radial-gradient(circle at 50% 50%, rgba(29, 185, 84, 0.3), transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(100, 255, 100, 0.2), transparent 40%),
+                radial-gradient(circle at 20% 80%, rgba(29, 185, 84, 0.25), transparent 60%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.8), transparent 50%);
+             opacity: 1;
+        }
+
+        @keyframes liquid-move {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            33% { transform: translate(3%, 5%) rotate(2deg) scale(1.1); }
+            66% { transform: translate(-2%, -3%) rotate(-1deg) scale(0.95); }
+            100% { transform: translate(-4%, 4%) rotate(1deg) scale(1.05); }
+        }
+
+        /* Utility: Stellar Glass Surface */
+        .lg-surface {
+          position: relative;
+          isolation: isolate;
+          border: var(--lg-border);
+          background: linear-gradient(145deg, var(--lg-surface), rgba(255,255,255,0.02));
+          backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+          -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+          box-shadow:
+            var(--lg-shadow),
+            var(--lg-inner),
+            0 1px 2px rgba(0,0,0,0.1); /* Subtle depth */
+          border-radius: var(--lg-radius);
+          transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+          overflow: hidden;
+        }
+
+        /* Specular highlight on top edge */
+        .lg-surface::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.3), transparent 40%, rgba(255,255,255,0.05));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .lg-hover:hover {
+          transform: translateY(-4px) scale(1.005);
+          box-shadow:
+            0 20px 50px rgba(0,0,0,0.3),
+            var(--lg-inner),
+            0 0 20px rgba(29, 185, 84, 0.2); /* Glow */
+          border-color: rgba(255,255,255,0.2);
+        }
+
+        .lg-press:active { transform: var(--lg-press); }
+
+        /* NAVBAR */
+        .navbar {
+          margin: 1.5rem auto;
+          max-width: 95%;
+          border-radius: 999px; /* Floating pill */
+          border: var(--lg-border);
+          box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+          z-index: 1000;
+        }
+
+        /* Glass elements */
+        .card, .accordion-item, .tooltip-inner, .empty-state, .glass {
+          composes: lg-surface from none;
+        }
+
+        /* Accordion */
+        .accordion-item {
+            margin-bottom: 1rem;
+            border: none;
+            background: transparent; /* Let surface handle bg */
+        }
+        .accordion-button:not(.collapsed) {
+          color: var(--spotify-green);
+          background: rgba(29, 185, 84, 0.15);
+          box-shadow: none;
+        }
+        .accordion-button {
+          border-radius: var(--lg-radius);
+          font-weight: 700;
+          color: inherit;
+          padding: 1.2rem;
+          background: transparent;
+        }
+        .accordion-body {
+          background: rgba(0,0,0,0.2);
+          border-radius: 0 0 var(--lg-radius) var(--lg-radius);
+          color: var(--spotify-light-grey);
+          padding: 1.5rem;
+        }
+
+        /* Layout & basics */
+        .navbar-brand { font-weight: 800; letter-spacing: -0.5px; font-size: 1.4rem; padding-left: 0.5rem;}
+        .brand-dot { width: 8px; height: 8px; background: var(--spotify-green); border-radius: 50%; margin-left: 6px; box-shadow: 0 0 10px var(--spotify-green); }
+        .container-narrow { max-width: 800px; }
+
+        .avatar {
+            width: 64px; height: 64px;
+            object-fit: cover;
+            border-radius: 20px; /* Squircle */
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .card-body { padding: 2rem; }
+        .card-title { font-weight: 700; }
+        .muted { color: var(--lg-text-muted); }
+        .section-heading { font-weight: 900; font-size: 2.2rem; letter-spacing: -1px; margin-bottom: 0.5rem; }
+
+        /* Typography links */
+        a { color: inherit; text-decoration: none; transition: all 0.2s; }
+        .track-link { font-weight: 700; font-size: 1.2rem; display: inline-block; }
+        .track-link:hover { color: var(--spotify-green); transform: translateX(2px); }
+        .context-link { color: var(--spotify-green) !important; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; font-size: 0.8rem; }
+
+        /* Chips & buttons */
+        .pill {
+          display: inline-flex; align-items: center; gap: .5rem;
+          padding: .6rem 1.2rem; border-radius: 999px;
+          background: rgba(29, 185, 84, 0.1);
+          border: 1px solid rgba(29, 185, 84, 0.3);
+          color: var(--spotify-green); font-size: 0.9rem; font-weight: 700;
+          backdrop-filter: blur(10px);
+          transition: all 0.2s;
+        }
+        .pill:hover { background: rgba(29, 185, 84, 0.2); box-shadow: 0 0 15px rgba(29, 185, 84, 0.3); }
+
+        .btn-success {
+          background: var(--spotify-green);
+          border: none;
+          color: var(--spotify-black);
+          font-weight: 800;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+          padding: 1rem 2.5rem;
+          box-shadow: 0 8px 24px rgba(29, 185, 84, 0.4);
+          border-radius: 999px;
+          transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+        }
+        .btn-success:hover {
+            background: #1ed760; /* Slightly lighter green */
+            box-shadow: 0 12px 40px rgba(29, 185, 84, 0.6);
+            transform: scale(1.05);
+        }
+        .btn-success:active { transform: scale(0.95); }
+
+        .btn-ghost {
+          background: rgba(255,255,255,0.05);
+          border: 1px solid rgba(255,255,255,0.1);
+          color: inherit; border-radius: 999px;
+          backdrop-filter: blur(10px);
+          font-weight: 600;
+          padding: 0.5rem 1rem;
+        }
+        .btn-ghost:hover { border-color: var(--spotify-green); color: var(--spotify-green); background: rgba(29, 185, 84, 0.1); }
+
+        /* Inputs */
+        .form-outline .form-control {
+          background: rgba(0,0,0,0.3);
+          border: 1px solid rgba(255,255,255,0.1);
+          border-radius: 18px;
+          color: inherit;
+          padding: 1rem 1.2rem;
+          font-size: 1.1rem;
+          transition: all 0.3s;
+          box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        html[data-mdb-theme='light'] .form-outline .form-control {
+            background: rgba(255, 255, 255, 0.5);
+            border-color: rgba(0,0,0,0.1);
+            color: #000;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .form-outline .form-control:focus {
+          border-color: var(--spotify-green);
+          box-shadow: 0 0 0 4px rgba(29, 185, 84, 0.2), inset 0 2px 4px rgba(0,0,0,0.2);
+          background: rgba(0,0,0,0.5);
+        }
+
+        html[data-mdb-theme='light'] .form-outline .form-control:focus {
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 0 4px rgba(29, 185, 84, 0.15), inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .form-outline .form-control ~ .form-label { color: var(--spotify-light-grey); padding-top: 0.5rem; padding-left: 0.5rem; }
+        .form-outline .form-control:focus ~ .form-label { color: var(--spotify-green); }
+
+        /* Code Block */
+        .code-block {
+          background: rgba(0,0,0,0.4);
+          padding: .2rem .4rem; border-radius: .4rem;
+          font-family: monospace; color: var(--spotify-green);
+          border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        html[data-mdb-theme='light'] .code-block {
+            background: rgba(0,0,0,0.08);
+            border-color: rgba(0,0,0,0.05);
+            color: #15843c; /* Darker green for legibility on light */
+        }
+
+        /* Empty state */
+        .empty-state {
+          border: 2px dashed rgba(255,255,255,0.1);
+          padding: 4rem; text-align: center;
+        }
+
+        /* Responsive Tweaks */
+        @media (max-width: 768px) {
+            .navbar { margin: 0; border-radius: 0; border-bottom: 1px solid rgba(255,255,255,0.1); width: 100%; max-width: 100%; }
+            .container-narrow { padding: 1rem; }
+            .card-body { padding: 1.5rem; }
+            .section-heading { font-size: 1.8rem; }
+            .avatar { width: 52px; height: 52px; }
+            .lg-surface { border-radius: 20px; }
+            .accordion-button { padding: 1rem; }
+        }
     </style>
 </head>
 <body>
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg glass lg-surface lg-hover">
-        <div class="container">
+        <div class="container-fluid px-4">
             <a class="navbar-brand d-flex align-items-center" href="#">
-                <i class="fab fa-spotify me-2" style="color: var(--spotify-green);"></i>
+                <i class="fab fa-spotify me-2" style="color: var(--spotify-green); font-size: 1.8rem;"></i>
                 Friend Activity
                 <span class="brand-dot"></span>
             </a>
             <div class="d-flex align-items-center gap-3">
-                <span class="pill d-none d-md-inline"><i class="fa-regular fa-bell"></i> Live feed</span>
+                <span class="pill d-none d-md-inline"><i class="fa-regular fa-bell"></i> Live</span>
                 <div class="form-check form-switch m-0">
                     <input class="form-check-input" type="checkbox" role="switch" id="theme-switch" />
-                    <label class="form-check-label d-none d-sm-inline" for="theme-switch"><i class="fas fa-sun me-2"></i>/<i class="fas fa-moon ms-2"></i></label>
+                    <label class="form-check-label d-none d-sm-inline" for="theme-switch">
+                        <i class="fas fa-moon"></i>
+                    </label>
                 </div>
             </div>
         </div>
@@ -280,40 +366,42 @@
         <div id="cookie-form-container" class="row justify-content-center">
             <div class="col-12">
                 <div class="card glass lg-surface lg-hover">
-                    <div class="card-body p-4 p-md-5">
-                        <div class="d-flex align-items-start justify-content-between mb-3">
+                    <div class="card-body">
+                        <div class="d-flex align-items-start justify-content-between mb-4">
                             <div>
-                                <h3 class="section-heading mb-2">View Friend Activity</h3>
-                                <p class="muted mb-0">Provide your Spotify <code class="code-block">sp_dc</code> cookie to see what your friends are listening to.</p>
+                                <h3 class="section-heading">View Friend Activity</h3>
+                                <p class="muted mb-0" style="font-size: 1.1rem;">Provide your Spotify <code class="code-block">sp_dc</code> cookie to see what your friends are listening to.</p>
                             </div>
-                            <i class="fab fa-spotify fa-2x" style="color: var(--spotify-green);" aria-hidden="true"></i>
+                            <div style="background: rgba(29, 185, 84, 0.2); padding: 1rem; border-radius: 50%; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fab fa-spotify fa-2x" style="color: var(--spotify-green);" aria-hidden="true"></i>
+                            </div>
                         </div>
                         <form id="cookie-form" class="mt-4">
-                            <div class="form-outline mb-3" data-mdb-input-init>
+                            <div class="form-outline mb-4" data-mdb-input-init>
                                 <input type="password" id="sp_dc_cookie_input" class="form-control" autocomplete="off" />
                                 <label class="form-label" for="sp_dc_cookie_input">sp_dc Cookie Value</label>
                             </div>
                             <div class="d-grid d-sm-flex gap-2">
-                                <button type="submit" class="btn btn-success px-4 lg-hover lg-press" data-mdb-ripple-init>
+                                <button type="submit" class="btn btn-success px-5 lg-hover lg-press" data-mdb-ripple-init>
                                     <i class="fa-solid fa-lock me-2"></i>Save and Fetch Activity
                                 </button>
                             </div>
                         </form>
 
                         <!-- FAQ Accordion -->
-                        <div class="accordion mt-4" id="faqAccordion">
+                        <div class="accordion mt-5" id="faqAccordion">
                             <div class="accordion-item glass">
                                 <h2 class="accordion-header" id="headingOne">
-                                    <button class="accordion-button collapsed glass lg-surface lg-hover" type="button" data-mdb-collapse-init data-mdb-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
-                                        <i class="fas fa-question-circle me-2"></i> What is this?
+                                    <button class="accordion-button collapsed lg-hover" type="button" data-mdb-collapse-init data-mdb-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                        <i class="fas fa-circle-question me-3"></i> What is this?
                                     </button>
                                 </h2>
                                 <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-mdb-parent="#faqAccordion">
-                                    <div class="accordion-body glass lg-surface">
+                                    <div class="accordion-body">
                                         This website shows the Friend Activity feed, a feature of the Spotify desktop app, in a clean, web-friendly view.
                                         <br><br>
                                         <strong>Requirements:</strong>
-                                        <ul class="mb-0">
+                                        <ul class="mb-0 mt-2">
                                             <li>You must be following the friends you want to see.</li>
                                             <li>Your friends must have “Share my listening activity on Spotify” enabled.</li>
                                         </ul>
@@ -322,14 +410,14 @@
                             </div>
                             <div class="accordion-item glass">
                                 <h2 class="accordion-header" id="headingTwo">
-                                    <button class="accordion-button collapsed glass lg-surface lg-hover" type="button" data-mdb-collapse-init data-mdb-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                                        <i class="fas fa-cookie-bite me-2"></i> What is <code class="code-block">sp_dc</code> and how do I get it?
+                                    <button class="accordion-button collapsed lg-hover" type="button" data-mdb-collapse-init data-mdb-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                        <i class="fas fa-cookie-bite me-3"></i> What is <code class="code-block">sp_dc</code> and how do I get it?
                                     </button>
                                 </h2>
                                 <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-mdb-parent="#faqAccordion">
-                                    <div class="accordion-body glass lg-surface">
+                                    <div class="accordion-body">
                                         The <code class="code-block">sp_dc</code> cookie is a long-term authentication token used to access your friend feed. It is only stored in your browser and never on our server.
-                                        <hr class="my-3">
+                                        <hr class="my-3" style="border-color: rgba(255,255,255,0.1)">
                                         <strong>Step 1:</strong> Log in to <a class="context-link" href="https://open.spotify.com" target="_blank">open.spotify.com</a> on desktop.
                                         <br><br>
                                         <strong>Step 2:</strong> Get the cookie using one of these methods:
@@ -358,7 +446,7 @@
 
         <!-- Activity Display Area -->
         <div id="activity-container" class="d-none">
-            <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-4 px-2">
                 <button id="clear-cookie-btn" class="btn btn-sm btn-ghost lg-hover" data-mdb-ripple-init><i class="fas fa-trash me-2"></i>Clear Cookie</button>
                 <div class="d-flex gap-2">
                     <button id="refresh-btn" class="btn btn-sm btn-success lg-hover lg-press" data-mdb-ripple-init><i class="fas fa-rotate me-2"></i>Refresh</button>
@@ -366,26 +454,27 @@
             </div>
 
             <div id="loading-spinner" class="text-center my-5">
-                <div class="spinner-border" style="color: var(--spotify-green);" role="status"><span class="visually-hidden">Loading...</span></div>
-                <p class="mt-2 muted">Fetching activity...</p>
+                <div class="spinner-border" style="width: 3rem; height: 3rem; color: var(--spotify-green);" role="status"><span class="visually-hidden">Loading...</span></div>
+                <p class="mt-3 muted" style="letter-spacing: 1px;">FETCHING ACTIVITY...</p>
             </div>
 
-            <div id="error-message" class="alert alert-danger d-none"></div>
+            <div id="error-message" class="alert alert-danger d-none glass" style="border-color: #ff4d4d; color: #ff4d4d; background: rgba(255, 77, 77, 0.1);"></div>
 
             <div id="activity-list" class="row gy-4">
                 <!-- Cards injected here -->
             </div>
 
             <div id="empty" class="empty-state d-none mt-4 glass lg-surface">
-                <i class="fa-regular fa-face-smile-beam fa-2x mb-2" style="color: var(--spotify-green);"></i>
-                <p class="mb-0">No friend activity found.</p>
+                <i class="fa-regular fa-face-smile-beam fa-3x mb-3" style="color: var(--spotify-green);"></i>
+                <h4 class="mb-2">No activity right now</h4>
+                <p class="muted">Your friends might be sleeping or offline.</p>
             </div>
         </div>
     </div>
 
     <!-- MDB -->
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/7.3.2/mdb.umd.min.js"></script>
-    
+
     <script>
         // DOM Elements
         const themeSwitch = document.getElementById('theme-switch');
@@ -417,16 +506,16 @@
             const past = new Date(timestamp);
             const seconds = Math.floor((now - past) / 1000);
             let interval = seconds / 31536000;
-            if (interval > 1) return Math.floor(interval) + " years ago";
+            if (interval > 1) return Math.floor(interval) + "y";
             interval = seconds / 2592000;
-            if (interval > 1) return Math.floor(interval) + " months ago";
+            if (interval > 1) return Math.floor(interval) + "mo";
             interval = seconds / 86400;
-            if (interval > 1) return Math.floor(interval) + " days ago";
+            if (interval > 1) return Math.floor(interval) + "d";
             interval = seconds / 3600;
-            if (interval > 1) return Math.floor(interval) + " hours ago";
+            if (interval > 1) return Math.floor(interval) + "h";
             interval = seconds / 60;
-            if (interval > 1) return Math.floor(interval) + " minutes ago";
-            return "Just now";
+            if (interval > 1) return Math.floor(interval) + "m";
+            return "now";
         };
 
         // API & RENDERING LOGIC
@@ -448,13 +537,14 @@
                 });
                 const data = await response.json();
                 if (!response.ok) {
-                    localStorage.removeItem(COOKIE_KEY);
+                    // Only clear if auth failed
+                    if (response.status === 401) localStorage.removeItem(COOKIE_KEY);
                     throw new Error(data.error || 'An unknown error occurred.');
                 }
                 renderActivity(data.friends);
             } catch (error) {
                 setError(error.message);
-                showView('form');
+                if (!localStorage.getItem(COOKIE_KEY)) showView('form');
             } finally {
                 setLoading(false);
             }
@@ -474,23 +564,26 @@
                 return `
                 <div class="col-lg-6 col-xl-6">
                     <div class="card glass lg-surface lg-hover h-100">
-                        <div class="card-body d-flex p-3">
-                            <a href="${friend.user_url}" target="_blank" aria-label="${friend.user_name}">
-                                <img src="${friend.user_image_url}" class="rounded-circle avatar me-3" alt="${friend.user_name}" />
+                        <div class="card-body d-flex align-items-center p-3">
+                            <a href="${friend.user_url}" target="_blank" aria-label="${friend.user_name}" style="position: relative;">
+                                <img src="${friend.user_image_url}" class="avatar me-4" alt="${friend.user_name}" />
+                                <div style="position: absolute; bottom: 0; right: 1.5rem; width: 14px; height: 14px; background: #1DB954; border: 2px solid #121212; border-radius: 50%;"></div>
                             </a>
-                            <div class="flex-grow-1">
-                                <div class="d-flex justify-content-between align-items-start">
-                                    <a href="${friend.user_url}" target="_blank" class="text-body text-decoration-none"><strong>${friend.user_name}</strong></a>
-                                    <small class="text-muted" data-mdb-toggle="tooltip" title="${fullDate}">${timeAgo(friend.timestamp)}</small>
+                            <div class="flex-grow-1 overflow-hidden">
+                                <div class="d-flex justify-content-between align-items-baseline mb-1">
+                                    <a href="${friend.user_url}" target="_blank" class="text-truncate" style="font-weight: 800; font-size: 1.1rem; max-width: 70%;">${friend.user_name}</a>
+                                    <small class="text-muted" data-mdb-toggle="tooltip" title="${fullDate}" style="font-weight: 600; font-size: 0.85rem;"><i class="far fa-clock me-1"></i>${timeAgo(friend.timestamp)}</small>
                                 </div>
-                                <p class="mb-1">
+                                <div class="text-truncate mb-1">
                                     <a href="${friend.track_url}" target="_blank" class="track-link">${friend.track_name}</a>
-                                    <span class="text-muted">• ${friend.artist_name}</span>
-                                </p>
-                                <small class="text-muted">
-                                    <i class="fas fa-play-circle me-1"></i>
-                                    From: <a href="${friend.context_url}" target="_blank" class="context-link">${friend.context_name}</a>
-                                </small>
+                                </div>
+                                <div class="text-truncate text-muted" style="font-size: 0.95rem;">
+                                    ${friend.artist_name}
+                                </div>
+                                <div class="mt-2 pt-2 border-top border-secondary border-opacity-25 d-flex align-items-center gap-2">
+                                     <i class="fas fa-compact-disc fa-spin" style="animation-duration: 3s; color: var(--spotify-green);"></i>
+                                     <a href="${friend.context_url}" target="_blank" class="context-link text-truncate">${friend.context_name}</a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -527,7 +620,7 @@
             setError(null);
         });
         refreshBtn.addEventListener('click', fetchActivity);
-        
+
         // INITIAL LOAD
         document.addEventListener('DOMContentLoaded', () => {
             if (localStorage.getItem(COOKIE_KEY)) {
