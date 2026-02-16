@@ -3,7 +3,7 @@
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy)
 
-A modern, multi-user web application that replicates the "Friend Activity" sidebar from the Spotify desktop client, making it accessible on any web browser. Built with a stateless Flask backend and a dynamic, responsive frontend using Material Design for Bootstrap.
+A modern, multi-user web application that replicates the "Friend Activity" sidebar from the Spotify desktop client, making it accessible on any web browser. 
 
 
 ## ✨ Features
@@ -18,13 +18,6 @@ A modern, multi-user web application that replicates the "Friend Activity" sideb
 
 You can deploy your own version to see it live!
 **[spotifrenspy.onrender.com](https://spotifrenspy.onrender.com)**
-
-## 🔧 Technology Stack
-
--   **Backend**: Python, Flask, Gunicorn
--   **Frontend**: HTML, CSS, JavaScript (Vanilla)
--   **Core Dependencies**: Requests, pyotp
--   **Deployment**: Render
 
 ---
 
@@ -108,6 +101,10 @@ The `sp_dc` cookie is a long-term authentication token that proves you are logge
 ## ⚠️ Disclaimer
 
 This is a third-party project and is not affiliated with, endorsed, or sponsored by Spotify. The functionality relies on unofficial Spotify APIs which may change or break at any time without notice. Use at your own risk.
+## Notes 
+- Some special playlists (like Blends, and some Jam sessions) do not show on friend actiivty at all, if your friend is listening to these you will not see them on the list
+- Dynamic playlists like "your top songs xxxx" will link to a global template playlist, not your friend's personalised one (idk)
+- On repeat, however is currently personalised to your friend (again, idk)
 
 ## 📄 License
 
